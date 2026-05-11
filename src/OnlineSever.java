@@ -49,7 +49,7 @@ public class OnlineSever implements Runnable{
                         break;
                     }
                 }else{
-                    ywriter.println(content);
+                    ywriter.println(content);    //消息转发
                 }
             }
 

@@ -28,33 +28,4 @@ public class PlayerDaoImpl {
         MyDataBase.createNewAccount(name,password);
     }
 
-
-    /**
-    private ArrayList<Player> players = new ArrayList<>();
-
-    public PlayerDaoImpl() throws IOException, ClassNotFoundException{
-        File file = new File("verify");
-        if(file.exists()){
-            ObjectInputStream ois = new ObjectInputStream(new FileInputStream(file));
-            players =(ArrayList<Player>) ois.readObject();
-            ois.close();
-        }else{
-            file.createNewFile();
-        }
-    }
-    public ArrayList<Player> getPlayers() {
-        return players;
-    }
-
-    public void add(Player player) {
-        players.add(player);
-    }
-
-    public void storage() throws IOException {
-        ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("verify"));
-        oos.writeObject(players);
-        oos.flush();
-        oos.close();
-    }
-    */
 }

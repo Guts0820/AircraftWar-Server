@@ -18,8 +18,8 @@ public class Main {
             ServerSocket serverSocket1 = new ServerSocket(port1);
             ServerSocket serverSocket2 = new ServerSocket(port2);
 
-            System.out.println("Server IP: " + InetAddress.getLocalHost().getHostAddress());
-            System.out.println("Server started.");
+            System.out.println("服务器IP: " + InetAddress.getLocalHost().getHostAddress());
+            System.out.println("服务器已启动");
             System.out.println("9999 -> user login/register");
             System.out.println("8888 -> online game");
 
@@ -45,7 +45,7 @@ public class Main {
             gameThread.start();
 
         } catch (IOException e) {
-            System.out.println("Server start failed: " + e.getMessage());
+            System.out.println("服务器启动失败: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -55,9 +55,9 @@ public class Main {
      */
     private static void acceptConnections1(ServerSocket serverSocket) throws IOException, ClassNotFoundException {
         while (true) {
-            System.out.println("9999 waiting user client connect...");
+            System.out.println("9999 等待玩家连接...");
             Socket socket = serverSocket.accept();
-            System.out.println("9999 accept client connect: " + socket);
+            System.out.println("9999 接受玩家连接: " + socket);
             new Thread(new MySever(socket)).start();
         }
     }
@@ -67,13 +67,13 @@ public class Main {
      */
     private static void acceptConnections2(ServerSocket serverSocket) throws IOException, ClassNotFoundException {
         while (true) {
-            System.out.println("8888 waiting player1 connect...");
+            System.out.println("8888 等待玩家1连接...");
             Socket socket1 = serverSocket.accept();
-            System.out.println("8888 player1 connected: " + socket1);
+            System.out.println("8888 玩家1已连接: " + socket1);
 
-            System.out.println("8888 waiting player2 connect...");
+            System.out.println("8888 等待玩家2连接...");
             Socket socket2 = serverSocket.accept();
-            System.out.println("8888 player2 connected: " + socket2);
+            System.out.println("8888 玩家2已连接: " + socket2);
 
             mList.add(socket1);
             mList.add(socket2);

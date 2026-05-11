@@ -123,7 +123,7 @@ public class MySever implements Runnable {
 
                         synchronized (MySever.class) {
                             count++;
-                            map.put(count, userID);
+                            map.put(count, userID);   //记录登陆顺序
                             System.out.println("login count = " + count + ", user = " + userID);
                         }
                     } else {
